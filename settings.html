@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings | Inventory System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --sidebar-bg: #22425c; --page-bg: #dce7f0; }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--page-bg); display: flex; height: 100vh; }
+        .sidebar { width: 260px; background: var(--sidebar-bg); color: white; padding: 20px; box-sizing: border-box; }
+        .main-content { flex-grow: 1; padding: 30px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .nav-item { display: flex; align-items: center; gap: 15px; padding: 12px 15px; color: #cadde9; text-decoration: none; border-radius: 8px; margin-bottom: 5px; }
+        .nav-item:hover { background: #e1edf8; color: var(--sidebar-bg); }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Inventory Pro</h3>
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="{{ url_for('inventory') }}" class="nav-item"><i class="fas fa-boxes"></i> Inventory</a>
+            <a href="{{ url_for('reporting') }}" class="nav-item"><i class="fas fa-chart-line"></i> Reporting</a>
+            <a href="{{ url_for('settings') }}" class="nav-item" style="background:#e1edf8; color:#22425c;"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+    </div>
+    <div class="main-content">
+        <h1>Settings</h1>
+        <div class="card">
+            <h3>System Profile</h3>
+            <p><strong>User:</strong> Prit Jambhulkar</p>
+            <p><strong>Email:</strong> jambhulkarprit57@gmail.com</p>
+            <hr>
+            <h3>Database Info</h3>
+            <p><strong>Type:</strong> SQLite3</p>
+            <p><strong>File:</strong> database.db</p>
+            <p><strong>Status:</strong> <span style="color:green;">Operational</span></p>
+        </div>
+    </div>
+</body>
+</html>

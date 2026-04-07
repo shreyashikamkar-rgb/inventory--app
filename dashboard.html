@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Dashboard</title>
+    <style>
+        .container { width: 80%; margin: auto; padding: 20px; font-family: sans-serif; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        .value { font-size: 24px; font-weight: bold; color: #333; }
+        .label { color: #666; margin-top: 5px; }
+        .low-stock { border-top: 4px solid #d9534f; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 Inventory Overview</h1>
+    
+    <div class="grid">
+        <div class="card">
+            <div class="value">{{ stats['total_items'] }}</div>
+            <div class="label">Total Products</div>
+        </div>
+        <div class="card">
+            <div class="value">{{ stats['total_stock'] }}</div>
+            <div class="label">Total Units in Stock</div>
+        </div>
+        <div class="card low-stock">
+            <div class="value">{{ stats['low_stock'] }}</div>
+            <div class="label">Items Low on Stock</div>
+        </div>
+        <div class="card">
+            <div class="value">₹{{ "{:,.2f}".format(stats['inventory_value']) }}</div>
+            <div class="label">Total Inventory Value</div>
+        </div>
+    </div>
+
+    <br>
+    <a href="/"><button>⬅ Back to Inventory</button></a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Your Cart</title></head>
+<body>
+    <h1>🛒 Shopping Cart</h1>
+    <ul>
+    {% for item in items %}
+        <li>{{ item['name'] }} - ₹{{ item['price'] }} (Qty: {{ item['quantity'] }})</li>
+    {% endfor %}
+    </ul>
+    {% if not items %} <p>Cart is empty</p> {% endif %}
+    <a href="/">Continue Shopping</a>
+</body>
+</html>

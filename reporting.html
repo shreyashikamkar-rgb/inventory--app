@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reporting | Prit jambbhulkar </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { display: flex; margin: 0; font-family: 'Segoe UI', sans-serif; background: #dce7f0; }
+        .sidebar { width: 260px; background: #22425c; color: white; height: 100vh; padding: 20px; box-sizing: border-box; }
+        .main-content { flex-grow: 1; padding: 30px; overflow-y: auto; }
+        .report-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 30px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        .nav-item { display: block; padding: 12px; color: #cadde9; text-decoration: none; }
+        .nav-item:hover { background: rgba(255,255,255,0.1); border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div style="text-align: right; margin-bottom: 20px;">
+    <a href="{{ url_for('reporting') }}" class="btn-refresh">
+        <i class="fas fa-sync-alt"></i> Update Real-Time Data
+    </a>
+</div>
+    <div class="sidebar">
+        <h3>Prit Jambhulkar </h3>
+        <a href="/" class="nav-item">Dashboard</a>
+        <a href="/inventory" class="nav-item">Inventory</a>
+        <a href="/reporting" class="nav-item" style="color:white; font-weight:bold;">Reporting</a>
+        <a href="/settings" class="nav-item">Settings</a>
+        <a href="{{ url_for('logout') }}" class="nav-item" style="color:#ff6b6b; text-decoration:none; display:block; margin-top:20px;">Logout</a>
+    </div>
+
+    <div class="main-content">
+    <h2>Real-Time Inventory Report</h2>
+    
+    <div class="stats-grid">
+        <div class="card">
+            <h3>Total Inventory Value</h3>
+            <p class="big-number">₹{{ "{:,.2f}".format(total_value) }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Items Needing Restock</h3>
+            <ul>
+                {% for item in low_stock %}
+                <li style="color: #e74c3c;">{{ item['title'] }} (Only {{ item['qty'] }} left!)</li>
+                {% else %}
+                <li style="color: #27ae60;">All stock levels are healthy!</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+        <div class="card">
+            <h3>Profit & Loss Statement (Monthly)</h3>
+            <table>
+                <thead>
+                    <tr style="background:#f8f9fa;">
+                        <th>Month</th><th>Revenue</th><th>Expenses</th><th>Net Profit</th><th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>January</td><td>₹12,000</td><td>₹8,000</td><td style="color:green;">+₹4,000</td><td>Stable</td></tr>
+                    <tr><td>February</td><td>₹15,500</td><td>₹9,200</td><td style="color:green;">+₹6,300</td><td>Growth</td></tr>
+                    <tr><td>March</td><td>₹11,200</td><td>₹10,500</td><td style="color:orange;">+₹700</td><td>Low Margin</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Line Chart for Revenue
+        new Chart(document.getElementById('revenueChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                datasets: [{
+                    label: 'Revenue 2026',
+                    data: [12000, 15500, 11200, 19000, 22000, 26000, 31000],
+                    borderColor: '#336186',
+                    fill: true,
+                    backgroundColor: 'rgba(51, 97, 134, 0.1)'
+                }]
+            }
+        });
+
+        // Pie Chart for Categories
+        new Chart(document.getElementById('pieChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Laptops', 'Phones', 'Audio', 'Other'],
+                datasets: [{
+                    data: [45, 25, 20, 10],
+                    backgroundColor: ['#22425c', '#336186', '#7298b4', '#cadde9']
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

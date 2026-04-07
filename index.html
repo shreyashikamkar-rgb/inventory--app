@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Prit Jambhulkar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; display: flex; }
+        
+        /* Sidebar Styling */
+        .sidebar { width: 260px; background-color: #22425c; color: white; height: 100vh; position: fixed; left: 0; top: 0; padding: 25px; box-sizing: border-box; z-index: 1000; }
+        .sidebar-header { border-bottom: 1px solid #3d5a71; padding-bottom: 20px; margin-bottom: 25px; }
+        .sidebar-header h3 { margin: 0; font-size: 1.2rem; letter-spacing: 0.5px; }
+        .sidebar-header p { margin: 5px 0 0; font-size: 0.85rem; color: #cadde9; }
+
+        /* Search Bar in Sidebar */
+        .search-box { margin-bottom: 30px; position: relative; }
+        .search-box input { width: 100%; padding: 10px 35px 10px 12px; border-radius: 6px; border: none; background: #33536d; color: white; outline: none; }
+        .search-box i { position: absolute; right: 12px; top: 12px; color: #cadde9; }
+
+        /* Navigation Links */
+        nav a { display: block; color: #cadde9; text-decoration: none; padding: 12px 15px; border-radius: 8px; margin-bottom: 8px; transition: 0.3s; font-size: 0.95rem; }
+        nav a:hover { background-color: #336186; color: white; }
+        nav a.active { background-color: #336186; color: white; font-weight: bold; }
+        nav a i { margin-right: 12px; width: 20px; text-align: center; }
+
+        /* Main Content Area */
+        .main-content { flex: 1; margin-left: 260px; padding: 40px; box-sizing: border-box; width: calc(100% - 260px); }
+        .header-title { margin-bottom: 30px; color: #22425c; }
+
+        /* Dashboard Cards */
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-left: 5px solid #336186; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); }
+        .card h4 { margin: 0; color: #7f8c8d; font-size: 0.9rem; text-transform: uppercase; }
+        .card h2 { margin: 10px 0 0; color: #2c3e50; font-size: 2rem; }
+        .card.out-of-stock { border-left-color: #e74c3c; }
+
+        /* Chart Container */
+        .chart-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h3>Prit Jambhulkar</h3>
+            <p>jambhulkarprit57@gmail.com</p>
+        </div>
+
+        <div class="search-box">
+            <form action="{{ url_for('inventory') }}" method="GET">
+                <input type="text" name="search" placeholder="Search Inventory...">
+                <i class="fas fa-search"></i>
+            </form>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="active"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="{{ url_for('inventory') }}"><i class="fas fa-boxes"></i> Inventory</a>
+            <a href="{{ url_for('orders') }}"><i class="fas fa-shopping-cart"></i> Order History</a>
+            <a href="{{ url_for('reporting') }}"><i class="fas fa-chart-line"></i> Reporting</a>
+            <hr style="border: 0.5px solid #3d5a71; margin: 20px 0;">
+            <a href="{{ url_for('logout') }}" style="color: #ff6b6b;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="header-title">Inventory Overview</h1>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h4>Total Orders</h4>
+                <h2>{{ total_orders }}</h2>
+            </div>
+            <div class="card">
+                <h4>Total Stock</h4>
+                <h2>{{ total_stock }}</h2>
+            </div>
+            <div class="card out-of-stock">
+                <h4>Out of Stock</h4>
+                <h2>{{ out_of_stock_count }}</h2>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Stock Analytics</h3>
+            <canvas id="stockChart" height="100"></canvas>
+        </div>
+    </main>
+
+    <script>
+        // Chart Initialization
+        const ctx = document.getElementById('stockChart').getContext('2d');
+        const stockChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ chart_labels | safe }},
+                datasets: [{
+                    label: 'Quantity in Stock',
+                    data: {{ chart_values | safe }},
+                    backgroundColor: '#336186',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

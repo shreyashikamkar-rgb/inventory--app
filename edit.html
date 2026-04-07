@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Product</title>
+</head>
+<body>
+
+    <h2>Edit Product</h2>
+
+    <form action="/update/{{ product[0] }}" method="post">
+        Name: <input type="text" name="name" value="{{ product[1] }}"><br><br>
+        Price: <input type="number" name="price" value="{{ product[2] }}"><br><br>
+        Quantity: <input type="number" name="quantity" value="{{ product[3] }}"><br><br>
+        Rating: <input type="number" name="rating" value="{{ product[5] }}" min="1" max="5" step="0.1"><br><br>
+        <button type="submit">Update</button>
+    </form>
+
+</body>
+</html>
